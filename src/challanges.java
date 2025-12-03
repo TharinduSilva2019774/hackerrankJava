@@ -1,0 +1,94 @@
+import java.util.*;
+
+public class challanges {
+
+    public void test1(){
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+
+        List<String> splitS = List.of(s.split(""));
+
+        int size = splitS.size();
+        int firstStart=0;
+        int firstEnd = (size/2);
+        int endStart;
+        if(size ==1 ){
+            System.out.println("Yes");
+            return;
+        }else if (size%2==0){
+            endStart = firstEnd;
+        } else {
+            endStart = firstEnd+1;
+        }
+
+        ArrayList<String> firstHalf = new ArrayList<>(splitS.subList(firstStart,firstEnd));
+        ArrayList<String> secondHalf = new ArrayList<> (splitS.subList(endStart,size));
+        Collections.reverse(secondHalf);
+        if (firstHalf.equals(secondHalf)){
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+    }
+
+    public void anagrams(){
+        boolean isAnagrams = true;
+        Scanner sc = new Scanner(System.in);
+        String w1 = sc.nextLine();
+        String w2 = sc.nextLine();
+
+        HashMap<String,Integer> w1ChaMap = new HashMap<>();
+        HashMap<String,Integer> w2ChaMap = new HashMap<>();
+
+        String[] w1Char = w1.split("");
+         for (String ch : w1Char){
+             ch = ch.toLowerCase();
+             if(w1ChaMap.containsKey(ch)){
+                 w1ChaMap.put(ch,w1ChaMap.get(ch)+1);
+             } else {
+                 w1ChaMap.put(ch,1);
+             }
+         }
+
+        String[] w2Char = w2.split("");
+        for (String ch : w2Char){
+            ch = ch.toLowerCase();
+            if(w2ChaMap.containsKey(ch)){
+                w2ChaMap.put(ch,w2ChaMap.get(ch)+1);
+            } else {
+                w2ChaMap.put(ch,1);
+            }
+        }
+
+        if(w1ChaMap.size() == w2ChaMap.size()){
+            Set<String> keys = w1ChaMap.keySet();
+            for(String key : keys){
+                if (!(w1ChaMap.containsKey(key) && w2ChaMap.containsKey(key)) || !Objects.equals(w1ChaMap.get(key), w2ChaMap.get(key))){
+                    isAnagrams=false;
+                }
+            }
+        } else {
+            isAnagrams=false;
+        }
+
+        if (isAnagrams){
+            System.out.println("Anagrams");
+        } else {
+            System.out.println("Not Anagrams");
+        }
+    }
+
+    public void stringTokens(){
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String regex = "[!?,._'@ ]";
+        ArrayList<String> sSplits = new ArrayList<>(List.of(s.split(regex)));
+        sSplits.removeAll(Collections.singleton(""));
+        sSplits.removeAll(Collections.singleton(" "));
+        System.out.println(sSplits.size());
+        for (String sSplit : sSplits){
+            System.out.println(sSplit);
+        }
+    }
+}
+
