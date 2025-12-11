@@ -90,5 +90,46 @@ public class challanges {
             System.out.println(sSplit);
         }
     }
+
+    public void oneDArray(){
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        int queries = Integer.parseInt(s);
+        ArrayList<String> outPuts = new ArrayList<>();
+        for (int i = 0; i < queries; i++) {
+            String[] input1 = sc.nextLine().split(" ");
+            String[] aray = sc.nextLine().split(" ");
+            Integer[] intArry = new Integer[aray.length];
+            int arraySize = intArry.length;
+            int leap = Integer.parseInt(input1[1]);
+
+            for (int j = 0; j < aray.length; j++) {
+                intArry[j] = Integer.parseInt(aray[j]);
+            }
+
+            for (int j = 1; j <= arraySize; j++) {
+                if(j == arraySize){
+                    outPuts.add("YES");
+                    break;
+                } else if (intArry[j]==1) {
+                    if(j+leap-2>= arraySize){
+                        outPuts.add("YES");
+                        break;
+                    }
+                    if ( intArry[j+leap-2] == 0) {
+                        j=j+leap-2;
+                    } else {
+                        outPuts.add("NO");
+                        break;
+                    }
+                }
+            }
+
+        }
+
+        for(String out : outPuts){
+            System.out.println(out);
+        }
+    }
 }
 
