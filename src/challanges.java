@@ -91,6 +91,22 @@ public class challanges {
         }
     }
 
+    public boolean canWin(int leap, int[] game){
+        boolean[] visited = new boolean[game.length];
+        return canWinFrom(0,leap,game,visited);
+    }
+    public boolean canWinFrom(int index, int leap, int[] game, boolean[] visited){
+
+        if (index>=game.length) return true;
+
+        if (index < 0 || game[index] == 1 || visited[index]) return false;
+
+        visited[index] = true;
+
+        return canWinFrom(index + 1,leap,game,visited) || canWinFrom(index - 1,leap,game,visited) || canWinFrom(index + leap,leap,game,visited);
+
+    }
+
     public void oneDArray(){
         Scanner sc = new Scanner(System.in);
         String s = sc.nextLine();
@@ -99,7 +115,7 @@ public class challanges {
         for (int i = 0; i < queries; i++) {
             String[] input1 = sc.nextLine().split(" ");
             String[] aray = sc.nextLine().split(" ");
-            Integer[] intArry = new Integer[aray.length];
+            int[] intArry = new int[aray.length];
             int arraySize = intArry.length;
             int leap = Integer.parseInt(input1[1]);
 
@@ -107,28 +123,43 @@ public class challanges {
                 intArry[j] = Integer.parseInt(aray[j]);
             }
 
-            for (int j = 1; j <= arraySize; j++) {
-                if(j == arraySize){
-                    outPuts.add("YES");
-                    break;
-                } else if (intArry[j]==1) {
-                    if(j+leap-2>= arraySize){
-                        outPuts.add("YES");
-                        break;
-                    }
-                    if ( intArry[j+leap-2] == 0) {
-                        j=j+leap-2;
-                    } else {
-                        outPuts.add("NO");
-                        break;
-                    }
-                }
-            }
+            System.out.println(canWin(leap,intArry) ? "YES" : "NO");
 
-        }
+//            if (leap==1 && Arrays.asList(intArry).contains(1)){
+//                outPuts.add("NO");
+//            } else {
+//                for (int j = 1; j <= arraySize; j++) {
+//                    if(j == arraySize){
+//                        outPuts.add("YES");
+//                        break;
+//                    } else if (intArry[j]==1) {
+//                        if(j+leap-1>= arraySize){
+//                            outPuts.add("YES");
+//                            break;
+//                        }
+//                        if (intArry[j+leap-1] == 0) {
+//                            j=j+leap-1;
+//                        } else {
+//                            for(int k = j; k>=j-leap-1 && k>0; k--){
+//                                if(intArry[k] != 1 && intArry[k+leap-1] == 0){
+//                                    j = k+leap-1;
+//                                    break;
+//                                }
+//                            }
+//                            if(intArry[j] == 1){
+//                                outPuts.add("NO");
+//                                break;
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        for(String out : outPuts){
+//            System.out.println(out);
 
-        for(String out : outPuts){
-            System.out.println(out);
+
         }
     }
 }
